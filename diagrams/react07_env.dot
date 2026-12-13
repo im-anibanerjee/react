@@ -1,0 +1,18 @@
+digraph G {
+rankdir=LR;
+graph [fontname="Helvetica", fontsize=13, pad=0.3, nodesep=0.45, ranksep=0.55, dpi=150, bgcolor=white];
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#9ca3af", margin="0.18,0.10"];
+edge [fontname="Helvetica", fontsize=11, color="#4b5563"];
+
+sh [label="1. The shell\nVITE_API_URL=... npm run build", fillcolor="#fef3c7"];
+envf [label="2. The .env file\nVITE_API_URL=http://localhost:8001", fillcolor="#dbeafe"];
+dflt [label="3. The default in the code\nimport.meta.env.VITE_API_URL ?? \"http://localhost:8000\"", fillcolor="#f3f4f6"];
+pick [label="vite takes the first one it finds:\n1, then 2, then 3", fillcolor="#ede9fe"];
+bundle [label="Written into the browser's code\n(everyone who opens the site can read it)", fillcolor="#dcfce7"];
+secret [label="Names that do not start with VITE_\n(DB_PASSWORD ...)\nstay out of the browser's code", fillcolor="#fee2e2"];
+{ rank=same; sh -> envf -> dflt [style=invis]; }
+sh -> pick; envf -> pick; dflt -> pick;
+pick -> bundle [label="only VITE_ names"];
+envf -> secret [style=dashed, label="other names"];
+
+}

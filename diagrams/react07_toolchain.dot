@@ -1,0 +1,21 @@
+digraph G {
+rankdir=TB;
+graph [fontname="Helvetica", fontsize=13, pad=0.3, nodesep=0.45, ranksep=0.55, dpi=150, bgcolor=white];
+node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#9ca3af", margin="0.18,0.10"];
+edge [fontname="Helvetica", fontsize=11, color="#4b5563"];
+
+src [label="Your files\nsrc/*.tsx  src/*.ts  index.html\npackage.json  tsconfig.json  vite.config.ts", fillcolor="#dbeafe"];
+npm [label="npm install / npm ci\nreads package.json + package-lock.json\nfills node_modules/ (react, vite, typescript ...)", fillcolor="#ede9fe"];
+dev [label="npm run dev  (vite)\nserves each file when the browser asks,\nturning TSX into plain JS on the way\nand pushing changes over a websocket (HMR)", fillcolor="#fef3c7"];
+tsc [label="npm run typecheck  (tsc --noEmit)\nreads the same files and only reports\ntype errors; writes nothing", fillcolor="#fee2e2"];
+build [label="npm run build\n1. tsc --noEmit  (stop here on any error)\n2. vite build  (join everything into 3 files)", fillcolor="#dcfce7"];
+dist [label="dist/\nindex.html + assets/index-HASH.js + .css\nany plain web server can serve this", fillcolor="#dcfce7"];
+br1 [label="Browser at localhost:5173\n(31 of your files + 6 library files,\neach its own request)", fillcolor="#f3f4f6"];
+br2 [label="Browser at the real address\n(1 js + 1 css request)", fillcolor="#f3f4f6"];
+npm -> src [label="installs the tools\nyour files import"];
+src -> dev -> br1;
+src -> tsc;
+src -> build -> dist -> br2;
+tsc -> build [style=dotted, label="build runs it first"];
+
+}
