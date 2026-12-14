@@ -665,7 +665,7 @@ The project itself was also checked in a real browser (Chromium, through Playwri
 
 ### Technical deep dive
 
-The demo files are in `react/demos/`. Each demo is a `.tsx` file; `tsc` compiles them to JavaScript, and Node runs one with a small file that creates the pretend page first:
+The demo files were kept in a `react/demos/` folder that is no longer part of this repo: the code of every demo is shown in the doc that uses it, so nothing is missing from the docs, and the commands below are how the demos were run. Each demo is a `.tsx` file; `tsc` compiles them to JavaScript, and Node runs one with a small file that creates the pretend page first:
 
 ```
 cd react/demos
